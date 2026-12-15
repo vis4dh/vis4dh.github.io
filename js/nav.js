@@ -4,7 +4,7 @@
   const pages = [
     ['index.html', 'Home'],
     ['vis4dh2027.html', '#VIS4DH2027'],
-    // ['cfp.html', 'CfP'],
+    ['cfp.html', 'CfP'],
     // ['schedule.html', 'Schedule'],
     // ['invitedtalks.html', 'Capstone'],
     // ['accepted.html', 'Accepted Contributions'],

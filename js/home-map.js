@@ -2,6 +2,20 @@
 (async function () {
   const container = document.querySelector('.c-home');
   if (!container) return;
+  const hint = document.querySelector('#home-map-hint');
+  const mobileLayout = window.matchMedia('(max-width: 800px)');
+  const labelSides = {
+    Vancouver: 'left',
+    'Salt Lake City': 'left',
+    Phoenix: 'left',
+    Oklahoma: 'right',
+    Melbourne: 'right',
+    Baltimore: 'right',
+    'New Orleans': 'right',
+    Berlin: 'right',
+    Vienna: 'right',
+    Stuttgart: 'left',
+  };
 
   try {
     const topology = await d3.json('assets/data/land-110m.json');
@@ -30,6 +44,13 @@
     const coastlines = svg.append('path').attr('class', 'c-home__land');
     const projection = d3.geoNaturalEarth1();
     const path = d3.geoPath(projection);
+    projection.fitSize([1, 1], land);
+    const bounds = path.bounds(land);
+    const aspectRatio = (bounds[1][0] - bounds[0][0]) / (bounds[1][1] - bounds[0][1]);
+    const featuredLocation = vis4dhLocations.find(location => location.city === 'Stuttgart');
+    let previousWidth = 0;
+    let previousViewportWidth = 0;
+    let previouslyScrollable = false;
     const locationLabel = location => `${location.name} (${location.year}) — ${location.location}`;
     const markers = svg.append('g')
       .attr('class', 'c-home__locations')
@@ -62,19 +83,29 @@
     const markerLabels = markers.append('text')
       .attr('class', 'c-home__location-label')
       .classed('c-home__location-label--stuttgart', location => location.city === 'Stuttgart')
-      .attr('x', 0)
-      .attr('dominant-baseline', location => location.city === 'Vienna' ? 'hanging' : null)
+      .attr('dominant-baseline', location => labelSides[location.city] ? 'central' : null)
       .attr('aria-hidden', 'true')
       .text(location => location.city);
 
     function render() {
-      const { width, height } = container.getBoundingClientRect();
-      if (width <= 0 || height <= 0) return;
+      const viewportWidth = container.clientWidth;
+      const height = container.clientHeight;
+      if (viewportWidth <= 0 || height <= 0) return;
 
-      const padding = Math.min(32, width * 0.04, height * 0.04);
+      const padding = Math.min(32, viewportWidth * 0.04, height * 0.04);
+      // On phones, fit the land to the available height and scroll its full width.
+      const width = mobileLayout.matches
+        ? Math.max(viewportWidth, Math.ceil((height - 2 * padding) * aspectRatio + 2 * padding))
+        : viewportWidth;
+      const scrollable = width > viewportWidth;
+      const previousCenter = previousWidth
+        ? (container.scrollLeft + previousViewportWidth / 2) / previousWidth
+        : 0.5;
       svg
         .attr('width', width)
         .attr('height', height)
+        .style('width', `${width}px`)
+        .style('height', `${height}px`)
         .attr('viewBox', `0 0 ${width} ${height}`);
 
       projection.fitExtent([
@@ -100,12 +131,48 @@
       const markerRadius = Math.max(3, Math.min(5, width / 240));
       markers.attr('transform', location => `translate(${projection(location.coordinates).join(',')})`);
       markerCircles.attr('transform', `scale(${markerRadius / 5})`);
-      markerLabels.attr('y', location => location.city === 'Vienna' ? markerRadius : -markerRadius);
+      markerLabels
+        .attr('x', location => {
+          const side = labelSides[location.city];
+          return side === 'left' ? -markerRadius - 4 : side === 'right' ? markerRadius + 4 : 0;
+        })
+        .attr('y', location => {
+          // Keep the two right-aligned European labels apart on short screens.
+          if (location.city === 'Berlin') return -3;
+          if (location.city === 'Vienna') return 3;
+          return labelSides[location.city] ? 0 : -markerRadius;
+        })
+        .style('text-anchor', location => {
+          const side = labelSides[location.city];
+          return side === 'left' ? 'end' : side === 'right' ? 'start' : null;
+        });
+
+      container.tabIndex = scrollable ? 0 : -1;
+      if (hint) {
+        // Reserve the hint's space so showing it cannot change whether the map overflows.
+        hint.style.visibility = scrollable ? 'visible' : 'hidden';
+        hint.setAttribute('aria-hidden', String(!scrollable));
+        if (scrollable) container.setAttribute('aria-describedby', hint.id);
+        else container.removeAttribute('aria-describedby');
+      }
+      if (scrollable) {
+        // Start at the next host city, then preserve the visitor's position on resize.
+        const center = previouslyScrollable
+          ? previousCenter * width
+          : projection(featuredLocation.coordinates)[0];
+        container.scrollLeft = center - viewportWidth / 2;
+      } else {
+        container.scrollLeft = 0;
+      }
+      previousWidth = width;
+      previousViewportWidth = viewportWidth;
+      previouslyScrollable = scrollable;
     }
 
-    // Observe the available space, including changes caused by footer wrapping.
+    // Refit after rotation, heading wrapping, or a change in browser viewport height.
     const observer = new ResizeObserver(render);
     observer.observe(container);
+    mobileLayout.addEventListener('change', render);
     render();
   } catch (error) {
     container.querySelector('.c-home__map-status').hidden = false;

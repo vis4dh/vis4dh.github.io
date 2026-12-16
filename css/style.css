@@ -164,57 +164,25 @@ img {
   position: relative;
   width: 100%;
   min-width: 0;
-  height: min(50vw, calc(100vh - var(--navigation-height)));
-  height: min(50vw, calc(100dvh - var(--navigation-height)));
+  height: min(47vw, 70vh, calc(100vh - var(--navigation-height) - 11rem));
+  height: min(47vw, 70svh, calc(100svh - var(--navigation-height) - 11rem));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
 }
 
 .c-home-papers {
   scroll-margin-top: calc(var(--navigation-height) + 2rem);
 }
 
-.c-home__explore {
-  position: absolute;
-  z-index: 1;
-  top: min(calc(100% - 7rem), calc(100vh - var(--navigation-height) - 7rem));
-  top: min(calc(100% - 7rem), calc(100svh - var(--navigation-height) - 7rem));
-  left: 1.7rem;
-  display: grid;
-  justify-items: center;
-  gap: 0.6rem;
-  width: fit-content;
-  margin: 0;
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.4rem;
-  background: #F8F7F4;
-  color: #003746;
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.4;
-  text-decoration: none;
-}
-
-.c-home__explore[hidden] {
+.c-home__hint {
   display: none;
+  visibility: hidden;
 }
 
-.c-home__explore-icon {
-  display: grid;
-  place-items: center;
-  width: 4.4rem;
-  height: 4.4rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.c-home__explore:hover .c-home__explore-icon,
-.c-home__explore:focus-visible .c-home__explore-icon {
-  background: #003746;
-  color: #F8F7F4;
-}
-
-.c-home__explore:focus-visible {
+.c-home:focus-visible {
   outline: 2px solid #003746;
-  outline-offset: 0.4rem;
+  outline-offset: -2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -224,11 +192,37 @@ img {
 }
 
 .c-home__canvas {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
+}
+
+@media screen and (max-width: 800px) {
+  .c-home-hero {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: calc(100vh - var(--navigation-height));
+    height: calc(100svh - var(--navigation-height));
+  }
+
+  .c-home {
+    height: auto;
+    min-height: 0;
+  }
+
+  .c-home .c-home__location-label {
+    font-size: 1.3rem;
+  }
+
+  .c-home__hint {
+    display: block;
+    padding: 0.8rem 1.5rem 1.2rem;
+    color: #003746;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: center;
+  }
 }
 
 .c-home__land {

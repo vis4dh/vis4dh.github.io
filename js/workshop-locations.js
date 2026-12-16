@@ -1,5 +1,3 @@
-// City-center coordinates are [longitude, latitude], as required by D3.
-// Geocoded with Open-Meteo / GeoNames; online and hybrid editions use their host city.
 const vis4dhLocations = [
   {
     name: 'VIS4DH 10th edition',

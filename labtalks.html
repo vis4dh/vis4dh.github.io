@@ -1,51 +1,497 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/logo/favicon_background.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-    rel="stylesheet">
-  <title>VIS4DH Labs – VIS4DH2027</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/analytics.js"></script>
-</head>
-<body>
-  <script src="js/nav.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="assets/images/logo/favicon_background.svg"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/images/logo/apple-touch-icon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>VIS4DH Labs – VIS4DH2027</title>
+    <link rel="stylesheet" href="css/style.css" />
 
-  <article class="c-article">
-    <header class="c-header">
-      <div class="u-container">
-        <div class="title-cell">
-          <h1 class="c-header__title">VIS4DH Labs</h1>
+    <style>
+      .lablist {
+        font-size: 1.8em;
+        padding-left: 5rem;
+        padding-right: 5rem;
+      }
+
+      .grid {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .grid-item {
+        width: 280px;
+        box-sizing: border-box;
+        background-color: #f1efef;
+        display: inline-block;
+        margin: 15px;
+        padding: 5px;
+        text-align: center;
+      }
+
+      .grid-item img {
+        max-width: 100%;
+        display: inline-block;
+      }
+
+      .labname {
+        color: #3f51b5;
+        font-weight: bold;
+        text-decoration: underline;
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+      }
+
+      .dateadded {
+        text-align: right;
+        font-size: 0.6em;
+      }
+
+      lablist h2 {
+        font-size: 1em;
+      }
+
+      .categoryfilters {
+        margin: 13px;
+        text-align: center;
+      }
+
+      .lablist button {
+        border: 0;
+        color: black;
+        font-weight: bold;
+        margin: 2px;
+        padding: 2px;
+        font-size: 0.8em;
+      }
+
+      .buttoninactive {
+        opacity: 0.5;
+      }
+
+      .tabletitle {
+        font-weight: 100;
+        text-align: right;
+        width: 50%;
+        vertical-align: top;
+        font-size: 0.8em;
+      }
+
+      .tablecontent {
+        font-weight: bold;
+        text-align: left;
+        width: 50%;
+        vertical-align: top;
+        font-size: 0.8em;
+      }
+
+      .description {
+        font-weight: bold;
+        text-align: center;
+        vertical-align: top;
+        font-size: 0.8em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+      }
+
+      @media (max-width: 700px) {
+        .lablist {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .grid-item {
+          width: calc(100% - 30px);
+        }
+      }
+    </style>
+
+    <script src="js/analytics.js"></script>
+    <script src="assets/js/d3.v5.min.js"></script>
+    <script src="assets/js/masonry.pkgd.min.js"></script>
+  </head>
+  <body>
+    <script src="js/nav.js"></script>
+
+    <article class="c-article">
+      <header class="c-header">
+        <div class="u-container">
+          <div class="title-cell">
+            <h1 class="c-header__title">VIS4DH Labs</h1>
+          </div>
         </div>
+      </header>
+      <div class="c-article__main">
+        <p>
+          Since 2020, the VIS4DH workshop has included Lab Talks, a format where
+          research groups working at the intersection of visualization and the
+          digital humanities present their work or labs more generally in brief
+          lightning talks. As a way to highlight relevant actors and activities
+          in our field — and to facilitate exchanges between them — we feature
+          short profiles of these groups.
+        </p>
+
+        <p>
+          To have your lab listed on this website (or for changes to existing
+          entries), please get in touch by using
+          <a
+            href="https://forms.gle/Ak6FC5WGB86DNhjs6"
+            target="_blank"
+            rel="noopener"
+            >this form</a
+          >. For questions, please do not hesitate to email us at:
+          <a href="mailto:vis4dh@gmail.com">vis4dh@gmail.com</a>.
+        </p>
       </div>
-    </header>
-    <div class="c-article__main">
-      <p>Since 2020, the VIS4DH workshop has included Lab Talks, a format where research groups working at the intersection of visualization and the digital humanities present their work or labs more generally in brief lightning talks. As a way to highlight relevant actors and activities in our field — and to facilitate exchanges between them — we feature short profiles of these groups.</p>
+    </article>
 
-      <p>To have your lab listed on this website (or for changes to existing entries), please get in touch by using <a href="https://forms.gle/Ak6FC5WGB86DNhjs6" target="_blank" rel="noopener">this form</a>. We will make selections that ensure geographic and disciplinary diversity. Lab Talks are also part of the <a href="cfp.html#agora-track" target="_blank" rel="noopener">Agora track</a> at VIS4DH'27. For questions, please do not hesitate to email us at: <a href="mailto:vis4dh@gmail.com">vis4dh@gmail.com</a>.</p>
-    </div>
-  </article>
+    <footer class="c-footer">
+      <div class="u-container c-footer__container">
+        <p><strong>&copy; VIS4DH2027</strong></p>
+        <p class="c-footer__links">
+          <a
+            href="mailto:vis4dh@gmail.com"
+            aria-label="Email VIS4DH"
+            title="Email VIS4DH"
+          >
+            <img
+              src="assets/images/icons/envelope.svg"
+              width="22"
+              height="22"
+              alt=""
+            />
+          </a>
+          <a
+            href="https://www.linkedin.com/company/vis4dh"
+            target="_blank"
+            rel="noopener"
+            aria-label="VIS4DH on LinkedIn"
+            title="VIS4DH on LinkedIn"
+          >
+            <img
+              src="assets/images/icons/linkedin.svg"
+              width="22"
+              height="22"
+              alt=""
+            />
+          </a>
+        </p>
+      </div>
+    </footer>
 
-  <footer class="c-footer">
-    <div class="u-container c-footer__container">
-      <p><strong>&copy; VIS4DH2027</strong></p>
-      <p class="c-footer__links">
-        <a href="mailto:vis4dh@gmail.com" aria-label="Email VIS4DH" title="Email VIS4DH">
-          <img src="assets/images/icons/envelope.svg" width="22" height="22" alt="">
-        </a>
-        <a href="https://www.linkedin.com/company/vis4dh" target="_blank" rel="noopener" aria-label="VIS4DH on LinkedIn" title="VIS4DH on LinkedIn">
-          <img src="assets/images/icons/linkedin.svg" width="22" height="22" alt="">
-        </a>
-      </p>
-    </div>
-  </footer>
+    <script>
+      Promise.all([
+        d3.csv(
+          "https://docs.google.com/spreadsheets/d/e/2PACX-1vSip6xkiMOTfA4KapsiIlI-3H4dsYKQjnWpottntj9e5iLRTzNOPKuzbMwdNlye7o3ZL1WJbXNeRM7x/pub?gid=0&single=true&output=csv",
+        ), //load data from google spreadsheet
+      ]).then(([data]) => {
+        //split string of keywords into array of keywords
+        let keywords = [];
+        data.forEach(function (d) {
+          d.topics = d.topics.split(", ");
 
-  <script src="js/main.js"></script>
-</body>
+          d.topics
+            .filter(function (D) {
+              return D != "/";
+            })
+            .forEach(function (D) {
+              keywords.push(D);
+            });
+        });
+
+        //reduce keywords to list
+        const map_keywords = keywords.reduce(
+          (acc, e) => acc.set(e, (acc.get(e) || 0) + 1),
+          new Map(),
+        );
+        const map_keywords_sorted = new Map(
+          [...map_keywords.entries()].sort((a, b) => b[1] - a[1]),
+        );
+
+        const keyword_list = [];
+        map_keywords_sorted.forEach(function (value, key) {
+          keyword_list.push(key);
+        });
+
+        //color scale created with http://medialab.github.io/iwanthue/
+        const color = d3.scaleOrdinal([
+          "#6bda5b",
+          "#e979e6",
+          "#ded739",
+          "#af93f0",
+          "#a0ca46",
+          "#73a3f0",
+          "#e89d31",
+          "#3ebcf2",
+          "#f18a66",
+          "#59dc9b",
+          "#f083af",
+          "#54ddc7",
+          "#d99ae1",
+          "#dbe880",
+          "#d1b45c",
+          "#9acf7f",
+        ]);
+
+        d3.select(".c-article__main").style("padding-bottom", "3rem");
+
+        d3.select(".c-article").append("div").classed("lablist", true);
+
+        d3.select(".lablist").append("div").classed("categoryfilters", true);
+
+        d3.select(".lablist")
+          .append("div")
+          .classed("grid", true)
+          .attr("id", "gridcontainer");
+
+        //create filter buttons based on keywords
+
+        d3.select(".categoryfilters")
+          .selectAll("button")
+          .data(keyword_list)
+          .join("button")
+          .style("background-color", function (d) {
+            return color(d);
+          })
+          .text(function (d) {
+            return d;
+          })
+          .on("click", function (d) {
+            if (d3.select(this).attr("class") != "buttonactive") {
+              d3.selectAll("button")
+                .filter(function (D) {
+                  return D != d;
+                })
+                .text(function (d) {
+                  return d;
+                })
+                .classed("buttoninactive", true)
+                .classed("buttonactive", false);
+
+              d3.select(this).text(function (d) {
+                return d + " ✕";
+              });
+              d3.selectAll("button")
+                .filter(function (D) {
+                  return D == d;
+                })
+                .classed("buttoninactive", false)
+                .classed("buttonactive", true);
+
+              d3.selectAll(".grid-item")
+                .filter(function (D) {
+                  return D.topics.includes(d) == false;
+                })
+                .style("display", "none");
+
+              d3.selectAll(".grid-item")
+                .filter(function (D) {
+                  return D.topics.includes(d) == true;
+                })
+                .style("display", null);
+            } else if (d3.select(this).attr("class") == "buttonactive") {
+              d3.selectAll("button")
+                .text(function (d) {
+                  return d;
+                })
+                .classed("buttoninactive", false)
+                .classed("buttoninactive", false);
+              d3.selectAll(".grid-item").style("display", null);
+            }
+
+            //update grid layout after filter
+            if (msnry) msnry.layout();
+          });
+
+        //add data to grid tiles
+
+        d3.select("#gridcontainer")
+          .selectAll(".grid-item")
+          .data(data)
+          .join("div")
+          .classed("grid-item", true)
+          .filter(function (d) {
+            return d.img != "/";
+          })
+          .append("a")
+          .attr("href", function (d) {
+            return d.url;
+          })
+          .append("img")
+          .attr("src", function (d) {
+            return "assets/images/labs/" + d.img;
+          });
+
+        d3.selectAll(".grid-item")
+          .append("a")
+          .attr("href", function (d) {
+            return d.url;
+          })
+          .append("p")
+          .classed("labname", true)
+          .text(function (d) {
+            return d.name;
+          });
+
+        let gridtable = d3.selectAll(".grid-item").append("table");
+
+        let affiliation = gridtable.append("tr").classed("affiliation", true);
+        affiliation
+          .append("td")
+          .text("Affiliation")
+          .classed("tabletitle", true);
+        affiliation
+          .append("td")
+          .text(function (d) {
+            return d.affiliation;
+          })
+          .classed("tablecontent", true);
+
+        let location = gridtable.append("tr").classed("location", true);
+        location.append("td").text("Location").classed("tabletitle", true);
+        location
+          .append("td")
+          .text(function (d) {
+            return d.location;
+          })
+          .classed("tablecontent", true);
+
+        let foundingdate = gridtable.append("tr").classed("foundingdate", true);
+        foundingdate
+          .append("td")
+          .text("Founding date")
+          .classed("tabletitle", true);
+        foundingdate
+          .append("td")
+          .text(function (d) {
+            return d.foundingdate;
+          })
+          .classed("tablecontent", true);
+
+        let labsize = gridtable.append("tr").classed("labsize", true);
+        labsize.append("td").text("Lab size").classed("tabletitle", true);
+        labsize
+          .append("td")
+          .text(function (d) {
+            return d.size;
+          })
+          .classed("tablecontent", true);
+
+        let background = gridtable
+          .append("tr")
+          .classed("backgroundmembers", true);
+        background
+          .append("td")
+          .text("Background of members")
+          .classed("tabletitle", true);
+        background
+          .append("td")
+          .text(function (d) {
+            return d.background;
+          })
+          .classed("tablecontent", true);
+
+        d3.selectAll(".grid-item")
+          .append("p")
+          .text(function (d) {
+            return d.description;
+          })
+          .classed("description", true);
+
+        d3.selectAll(".grid-item")
+          .filter(function (d) {
+            return d.topics != "/";
+          })
+          .selectAll("button")
+          .data(function (D) {
+            return D.topics;
+          })
+          .join("button")
+          .style("background-color", function (d) {
+            return color(d);
+          })
+          .text(function (d) {
+            return d;
+          });
+
+        d3.selectAll(".grid-item")
+          .append("p")
+          .classed("dateadded", true)
+          .text(function (d) {
+            return "Date added: " + d.dateadded;
+          });
+
+        // Masonry needs the final container width and image dimensions. Starting
+        // it from a fixed timeout occasionally measured a one-column layout and
+        // left the gallery stuck at that width.
+        const grid = document.querySelector(".grid");
+        const images = Array.from(grid.querySelectorAll("img"));
+        const imagesReady = images.map(function (image) {
+          if (image.complete) return Promise.resolve();
+
+          return new Promise(function (resolve) {
+            image.addEventListener("load", resolve, { once: true });
+            image.addEventListener("error", resolve, { once: true });
+          });
+        });
+
+        Promise.all(imagesReady).then(function () {
+          function centerGrid() {
+            // Use as many complete columns as fit, then center that width.
+            // Reset first so a previously narrow viewport cannot keep the
+            // measurement artificially small after resizing.
+            grid.style.width = "100%";
+
+            const availableWidth = grid.parentElement.clientWidth;
+            const firstItem = grid.querySelector(".grid-item");
+            if (!firstItem) return;
+
+            const itemStyle = getComputedStyle(firstItem);
+            const itemWidth =
+              firstItem.getBoundingClientRect().width +
+              parseFloat(itemStyle.marginLeft) +
+              parseFloat(itemStyle.marginRight);
+            const columns = Math.max(1, Math.floor(availableWidth / itemWidth));
+
+            grid.style.width = Math.min(availableWidth, columns * itemWidth) + "px";
+          }
+
+          centerGrid();
+          msnry = new Masonry(grid, {
+            itemSelector: ".grid-item",
+            fitWidth: false,
+          });
+
+          requestAnimationFrame(function () {
+            msnry.layout();
+          });
+
+          window.addEventListener("resize", function () {
+            centerGrid();
+            msnry.layout();
+          });
+        });
+      });
+
+      //apply grid layout
+      let msnry;
+    </script>
+  </body>
 </html>
